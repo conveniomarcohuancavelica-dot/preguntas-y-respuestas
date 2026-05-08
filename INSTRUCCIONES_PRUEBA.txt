@@ -1,0 +1,247 @@
+╔════════════════════════════════════════════════════════════╗
+║      🧪 INSTRUCCIONES DE PRUEBA - NUEVAS FUNCIONALIDADES  ║
+║           Verifica que TODO funciona correctamente         ║
+╚════════════════════════════════════════════════════════════╝
+
+═════════════════════════════════════════════════════════════
+🚀 PARA EMPEZAR
+═════════════════════════════════════════════════════════════
+
+Paso 1: Compila el proyecto
+────────────────────────────
+$ cd mod3_camino_respuestas
+$ mvn clean compile
+
+Paso 2: Inicia el servidor
+────────────────────────────
+$ mvn tomcat7:run
+
+Paso 3: Abre el navegador
+────────────────────────────
+http://localhost:8080/test/
+
+═════════════════════════════════════════════════════════════
+✅ PRUEBA 1: Validar que la interfaz se ve correcta
+═════════════════════════════════════════════════════════════
+
+En la página de inicio (index.jsp):
+  ☑ Se ve un titulo: "Bienvenido al Camino de Preguntas"
+  ☑ Hay un botón grande: "Comenzar Quiz"
+  ☑ El fondo tiene colores (gradiente morado)
+  ☑ El diseño se ve profesional
+
+Acción: Haz click en "Comenzar Quiz"
+
+═════════════════════════════════════════════════════════════
+✅ PRUEBA 2: Verificar los botones en la primera pregunta
+═════════════════════════════════════════════════════════════
+
+En la pregunta 1 deberías ver:
+  ☑ Título: "Camino de Preguntas y Respuestas"
+  ☑ Progreso: "Pregunta 1 de 3"
+  ☑ La pregunta: "¿Cuál es la capital de Colombia?"
+  ☑ 4 opciones de respuesta (radio buttons)
+  ☑ Texto: "Puedes dejar la pregunta en blanco y continuar"
+
+Botones (IMPORTANTE):
+  ☑ NO debe haber botón "Anterior" (primera pregunta)
+  ☑ DEBE haber botón "Siguiente (vacío)" (amarillo)
+  ☑ DEBE haber botón "Enviar Respuesta" (azul)
+
+═════════════════════════════════════════════════════════════
+✅ PRUEBA 3: Probar "Siguiente (vacío)"
+═════════════════════════════════════════════════════════════
+
+Acción 1: SIN seleccionar una respuesta
+  └─ Haz click en el botón "Siguiente (vacío)"
+
+Resultado esperado:
+  ☑ Vas a una página que dice "⊝ Pregunta Omitida"
+  ☑ Dice "Continuando a la siguiente pregunta..."
+  ☑ Hay un botón: "Siguiente Pregunta"
+
+Acción 2: Haz click en "Siguiente Pregunta"
+Resultado esperado:
+  ☑ Ahora estás en la pregunta 2
+  ☑ Dice "Pregunta 2 de 3"
+  ☑ Se ve la pregunta: "¿Cuál es el planeta más grande..."
+  ☑ AHORA SÍ hay botón "< Anterior" (porque no es primera)
+
+
+═════════════════════════════════════════════════════════════
+✅ PRUEBA 4: Probar el botón "Anterior"
+═════════════════════════════════════════════════════════════
+
+Estando en pregunta 2:
+  ☑ Haz click en el botón "< Anterior"
+
+Resultado esperado:
+  ☑ Mensaje: "Volviendo a la pregunta anterior..."
+  ☑ Hay un botón: "Continuar"
+  ☑ Haz click y deberías estar en pregunta 1
+
+En pregunta 1:
+  ☑ El botón "< Anterior" NO aparece (no hay antes)
+  ☑ Los botones "Siguiente" y "Enviar" sí aparecen
+
+
+═════════════════════════════════════════════════════════════
+✅ PRUEBA 5: Probar "Enviar Respuesta" con opción correcta
+═════════════════════════════════════════════════════════════
+
+En pregunta 1:
+  Acción 1: Selecciona "Bogotá" (opción 2)
+  Acción 2: Haz click en "Enviar Respuesta"
+
+Resultado esperado:
+  ☑ Aparece "✓ ¡Respuesta Correcta!" (en VERDE)
+  ☑ El texto es grande y destacado
+  ☑ Hay un botón: "Siguiente Pregunta"
+  ☑ Haz click para ir a pregunta 2
+
+
+═════════════════════════════════════════════════════════════
+✅ PRUEBA 6: Probar "Enviar Respuesta" con opción incorrecta
+═════════════════════════════════════════════════════════════
+
+En pregunta 2:
+  Acción 1: Selecciona "Tierra" (opción 1, incorrecta)
+  Acción 2: Haz click en "Enviar Respuesta"
+
+Resultado esperado:
+  ☑ Aparece "✗ Respuesta Incorrecta" (en ROJO)
+  ☑ Dice: "La respuesta correcta es: Júpiter"
+  ☑ Hay un botón: "Siguiente Pregunta"
+  ☑ Tu puntuación NO se incrementó
+
+
+═════════════════════════════════════════════════════════════
+✅ PRUEBA 7: Navegar hacia atrás para cambiar respuesta
+═════════════════════════════════════════════════════════════
+
+Ahora estás en pregunta 2, quisiste "Siguiente":
+  Acción 1: Haz click en "Siguiente Pregunta" (cualquier botón)
+  Acción 2: Ahora en pregunta 3, haz click en "< Anterior"
+
+Resultado esperado:
+  ☑ Regresas a pregunta 2
+  ☑ Dice "Volviendo a la pregunta anterior..."
+  ☑ Ahora puedes seleccionar la respuesta correcta
+
+Acción 3: Selecciona "Júpiter" y "Enviar Respuesta"
+Resultado esperado:
+  ☑ Ahora dice "✓ ¡Respuesta Correcta!"
+  ☑ Tu puntuación aumentó
+  ☑ Probaste que puedes cambiar respuestas
+
+
+═════════════════════════════════════════════════════════════
+✅ PRUEBA 8: Completar el quiz
+═════════════════════════════════════════════════════════════
+
+Continúa respondiendo las preguntas:
+
+Pregunta 3: ¿En qué año terminó la II Guerra Mundial?
+  - Respuesta correcta: 1945 (opción 3)
+
+Una vez respondas las 3 preguntas:
+  ☑ Aparece: "¡Quiz Completado!"
+  ☑ Se ve tu puntuación (ejemplo: "2 de 3" si contestaste 2 bien)
+  ☑ Hay un botón: "Reiniciar"
+  ☑ Haz click para empezar de nuevo
+
+
+═════════════════════════════════════════════════════════════
+✅ PRUEBA 9: Verificar que respuestas vacías funcionan
+═════════════════════════════════════════════════════════════
+
+Acción:
+  1. Reinicia el quiz
+  2. Pregunta 1: Haz click en "Siguiente (vacío)" sin responder
+  3. Pregunta 2: Envía una respuesta cualquiera
+  4. Pregunta 3: Haz click en "Siguiente (vacío)" sin responder
+  5. Ve a los resultados
+
+Resultado esperado:
+  ☑ Permaneció en quiz hasta el final
+  ☑ No obligó a responder
+  ☑ Permitió avanzar sin seleccionar nada
+  ☑ Solo contó respuestas correctas en tu puntuación
+
+
+═════════════════════════════════════════════════════════════
+✅ PRUEBA 10: Verificar web.xml (desarrollo)
+═════════════════════════════════════════════════════════════
+
+Archivo: src/main/webapp/WEB-INF/web.xml
+
+Verifica que contenga:
+  ☑ <display-name>Camino de Preguntas y Respuestas</display-name>
+  ☑ <servlet-name>question-servlet</servlet-name>
+  ☑ <load-on-startup>1</load-on-startup>
+  ☑ <session-config> con <http-only>true</http-only>
+  ☑ <welcome-file>index.jsp</welcome-file>
+
+
+═════════════════════════════════════════════════════════════
+🎨 VERIFICACIONES VISUALES
+═════════════════════════════════════════════════════════════
+
+Colores esperados:
+
+Fondo principal:
+  ☑ Gradiente de morado oscuro a más claro
+
+Botones:
+  ☑ "Anterior" → gris (#6c757d)
+  ☑ "Siguiente (vacío)" → amarillo (#ffc107)
+  ☑ "Enviar Respuesta" → azul (#007bff)
+  ☑ "Reiniciar" → azul
+
+Mensajes de resultado:
+  ☑ Correcto → verde (#28a745)
+  ☑ Incorrecto → rojo (#dc3545)
+  ☑ Omitida → amarillo (#ffc107)
+
+
+═════════════════════════════════════════════════════════════
+✅ CHECKLIST FINAL
+═════════════════════════════════════════════════════════════
+
+Funcionalidades que deben funcionar:
+
+[ ] Página de inicio se carga correctamente
+[ ] Botón "Comenzar Quiz" funciona
+[ ] Se ven las 4 opciones de cada pregunta
+[ ] "Siguiente (vacío)" omite preguntas
+[ ] "Siguiente (vacío)" aparece mensaje amarillo
+[ ] "Enviar Respuesta" valida la respuesta
+[ ] Respuesta correcta muestra mensaje verde
+[ ] Respuesta incorrecta muestra mensaje rojo
+[ ] Se ve la respuesta correcta cuando fallas
+[ ] Botón "Anterior" aparece en pregunta 2+
+[ ] Botón "Anterior" NO aparece en pregunta 1
+[ ] "Anterior" te devuelve a pregunta anterior
+[ ] Puntuación se calcula correctamente
+[ ] Puedes cambiar respuestas yendo atrás
+[ ] Quiz termina después de pregunta 3
+[ ] Se ve la puntuación final
+[ ] Botón "Reiniciar" funciona
+[ ] Los estilos CSS se ven bien
+[ ] Los colores de botones son diferentes
+[ ] Las sesiones HTTP funcionan
+[ ] web.xml está bien formado
+
+
+═════════════════════════════════════════════════════════════
+! SI TODO PASA LAS PRUEBAS:
+═════════════════════════════════════════════════════════════
+
+✅ El proyecto funciona perfectamente
+✅ Todas las nuevas funciones están operativas
+✅ La interfaz se ve profesional
+✅ El código está limpio
+✅ Está listo para presentar al profesor
+
+═════════════════════════════════════════════════════════════
+

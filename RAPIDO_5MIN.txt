@@ -1,0 +1,45 @@
+════════════════════════════════════════════════════════════
+         ⚡ GUÍA RÁPIDA 5 MINUTOS - ACTUALIZACIÓN V2.0
+════════════════════════════════════════════════════════════
+
+✅ QUÉ CAMBIÓ:
+
+  1. web.xml → Mejorado (más completo)
+  2. QuestionServlet → Actualizado (nuevas funcionalidades)
+  3. 2 botones nuevos + interfaz mejorada
+
+✅ LOS 3 BOTONES:
+
+  [< Anterior]        Gris        Retroceder
+  [Siguiente]         Amarillo    Omitir
+  [Enviar]            Azul        Validar
+
+✅ RESPUESTAS:
+
+  Ya NO son obligatorias
+  Puedes dejar en blanco y continuar
+  Se marca como "omitida"
+
+✅ NAVEGAR:
+
+  Pregunta 1 → Siguiente → Pregunta 2
+  Pregunta 2 → Anterior → Pregunta 1
+  Pregunta 1 → Anterior → NO APARECE
+
+✅ PARA PROBAR:
+
+  $ mvn tomcat7:run
+  $ Abre: http://localhost:8080/test/
+  $ Haz click "Comenzar Quiz"
+  $ Prueba los 3 botones
+
+✅ DOCUMENTACIÓN:
+
+  Lee: RESUMEN_EJECUTIVO_V2.txt  (resumen)
+  Lee: INSTRUCCIONES_PRUEBA.txt   (detalles)
+  Lee: FLUJO_NAVEGACION_V2.txt    (visual)
+
+════════════════════════════════════════════════════════════
+                     ✅ LISTO
+════════════════════════════════════════════════════════════
+

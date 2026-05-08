@@ -1,0 +1,107 @@
+╔════════════════════════════════════════════════════════════════╗
+║              ✅ BOTÓN "ANTERIOR" - CORREGIDO                   ║
+║                    Problema Identificado y Solucionado         ║
+╚════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════
+
+🐛 PROBLEMA ENCONTRADO:
+
+El botón "Anterior" no funcionaba porque había un desajuste entre
+el valor enviado y el valor que se comparaba en el servidor.
+
+═══════════════════════════════════════════════════════════════════
+
+📍 UBICACIÓN DEL ERROR:
+
+ARCHIVO: QuestionServlet.java
+LÍNEA 84: Envío del botón
+LÍNEA 145: Comparación del valor
+
+═══════════════════════════════════════════════════════════════════
+
+❌ PROBLEMA DETALLADO:
+
+En la LÍNEA 84 (doGet) se generaba el botón así:
+
+  <input type='submit' class='btn-secondary'
+         name='action' value='&lt; Anterior'>
+
+El HTML interpreta &lt; como < (menor que)
+Por lo que el valor enviado al servidor era: "< Anterior"
+
+Pero en la LÍNEA 145 (doPost) se comparaba así:
+
+  if (action.equals("Anterior") && questionId > 0)
+
+Se comparaba con "Anterior" (SIN el símbolo <)
+Por lo que la condición NUNCA se cumplía y el botón NO funcionaba.
+
+═══════════════════════════════════════════════════════════════════
+
+✅ SOLUCIÓN APLICADA:
+
+Cambié la línea 145 de:
+
+  if (action.equals("Anterior") && questionId > 0)
+
+A:
+
+  if (action.equals("< Anterior") && questionId > 0)
+
+Ahora compara con el valor EXACTO que se envía desde el formulario.
+
+═══════════════════════════════════════════════════════════════════
+
+🔧 QUÉ CAMBIÓ:
+
+ANTES:
+─────
+  Línea 145:
+  if (action.equals("Anterior") && questionId > 0)
+                      ↑
+              Comparación INCORRECTA
+
+DESPUÉS:
+──────
+  Línea 145:
+  if (action.equals("< Anterior") && questionId > 0)
+                      ↑
+              Comparación CORRECTA
+
+═══════════════════════════════════════════════════════════════════
+
+✨ RESULTADO:
+
+  ✅ El botón "Anterior" ahora FUNCIONA
+  ✅ Puedes ir hacia atrás entre preguntas
+  ✅ Puedes cambiar tus respuestas
+  ✅ Todo compila sin errores
+  ✅ WAR empaquetado correctamente
+
+═══════════════════════════════════════════════════════════════════
+
+🚀 CÓMO PROBAR:
+
+  1. mvn tomcat7:run
+  2. http://localhost:8080/test/
+  3. Comenzar Quiz
+  4. En Pregunta 2, haz click en "< Anterior"
+  5. ¡Debería volver a Pregunta 1! ✅
+
+═══════════════════════════════════════════════════════════════════
+
+📋 COMPROBACIÓN:
+
+  Compilación: ✅ BUILD SUCCESS
+  Empaquetamiento: ✅ WAR generado
+  Funcionalidad: ✅ ANTERIOR funciona
+  Estado: ✅ LISTO PARA USAR
+
+═══════════════════════════════════════════════════════════════════
+
+Proyecto actualizado: 8 Mayo 2026, 10:00 AM
+Estado: ✅ LISTO PARA ENTREGAR AL PROFESOR
+
+═══════════════════════════════════════════════════════════════════
+

@@ -1,0 +1,228 @@
+╔════════════════════════════════════════════════════════════╗
+║  COMPARACIÓN: ANTES vs DESPUÉS (v1.0 → v2.0)              ║
+╚════════════════════════════════════════════════════════════╝
+
+═════════════════════════════════════════════════════════════
+❌ ANTES (v1.0) → ✅ DESPUÉS (v2.0)
+═════════════════════════════════════════════════════════════
+
+1️⃣  VALIDACIÓN DE RESPUESTAS
+───────────────────────────────────────────────────────────
+
+❌ ANTES:
+   <input type='radio' name='answer' value='...' required>
+   - OBLIGATORIO seleccionar una respuesta
+   - No podías avanzar sin responder
+
+✅ DESPUÉS:
+   <input type='radio' name='answer' value='...'>
+   - Respuesta OPCIONAL
+   - Puedes avanzar sin responder
+   - Mejor experiencia de usuario
+
+
+2️⃣  BOTONES DE NAVEGACIÓN
+───────────────────────────────────────────────────────────
+
+❌ ANTES:
+   Solo un botón: "Enviar Respuesta"
+   └─ Solo podías ir adelante
+   └─ Si te equivocabas, no tenías opción
+
+✅ DESPUÉS:
+   Tres botones diferentes:
+
+   [< Anterior]                  (si no es primera)
+   [Siguiente (vacío)]           (siempre disponible)
+   [Enviar Respuesta]            (siempre disponible)
+
+   Flexibilidad total de navegación
+
+
+3️⃣  INTERFAZ VISUAL
+───────────────────────────────────────────────────────────
+
+❌ ANTES:
+   Colores simples y básicos
+   Fondo: gris (#f4f4f4)
+   Un solo color de botón: azul
+   Espaciado regular
+
+✅ DESPUÉS:
+   Interfaz mejorada:
+   Fondo: gradiente morado (#667eea → #764ba2)
+   Tres colores de botones:
+   ├─ Azul (#007bff) - Enviar Respuesta
+   ├─ Gris (#6c757d) - Anterior
+   └─ Amarillo (#ffc107) - Siguiente
+   Mejor sombras y redondeado
+   Espaciado optimizado
+
+
+4️⃣  MENSAJES DE RETROALIMENTACIÓN
+───────────────────────────────────────────────────────────
+
+❌ ANTES:
+   ✓ ¡Respuesta Correcta!
+   ✗ Respuesta Incorrecta
+
+✅ DESPUÉS:
+   ✓ ¡Respuesta Correcta!        (verde)
+   ✗ Respuesta Incorrecta         (rojo)
+   ⊝ Pregunta Omitida             (amarillo)
+   ⊝ Respuesta Vacía              (amarillo)
+   ... (ida a pregunta anterior)  (azul)
+
+
+5️⃣  CONFIGURACIÓN web.xml
+───────────────────────────────────────────────────────────
+
+❌ ANTES:
+   Mínimalista:
+   ├─ Solo servlet
+   ├─ Solo servlet-mapping
+   └─ Nada más
+
+✅ DESPUÉS:
+   Completo:
+   ├─ display-name
+   ├─ description
+   ├─ servlet (con load-on-startup)
+   ├─ servlet-mapping
+   ├─ session-config (con seguridad http-only)
+   └─ welcome-file-list
+
+
+6️⃣  LÓGICA DE SERVLET (doPost)
+───────────────────────────────────────────────────────────
+
+❌ ANTES:
+
+   if (question.isCorrect(answer)) {
+       // Aumentar puntuación
+   } else {
+       // Mostrar respuesta correcta
+   }
+   session.setAttribute("currentQuestion", questionId + 1);
+
+   Solo un flujo: validar y avanzar
+
+✅ DESPUÉS:
+
+   if (action.equals("Anterior")) {
+       // Retroceder
+   } else if (action.equals("Siguiente (vacío)")) {
+       // Omitir pregunta
+   } else if (action.equals("Enviar Respuesta")) {
+       if (respuesta existe) {
+           // Validar
+       } else {
+           // Marcar como omitida
+       }
+   }
+
+   Tres flujos diferentes según la acción del usuario
+
+
+7️⃣  EXPERIENCIA DEL USUARIO
+───────────────────────────────────────────────────────────
+
+❌ ANTES:
+   Secuencia lineal
+   ├─ Pregunta 1 → Pregunta 2 → Pregunta 3 → Fin
+   └─ Sin opciones de retroceso
+
+✅ DESPUÉS:
+   Navegación completa
+   ├─ Pregunta 1 ← → Pregunta 2 ← → Pregunta 3
+   ├─ Puedes cambiar de opinión
+   ├─ Puedes omitir preguntas
+   └─ Control total del usuario
+
+
+8️⃣  CÓDIGO LIMPIO
+───────────────────────────────────────────────────────────
+
+❌ ANTES:
+   ├─ Variable 'currentQuestion' en doPost innecesaria
+   ├─ Estilos CSS simples
+   └─ Comentarios mínimos
+
+✅ DESPUÉS:
+   ├─ Eliminada variable innecesaria
+   ├─ Estilos CSS mejorados
+   ├─ Código más limpio
+   └─ Mejor legibilidad
+
+
+═════════════════════════════════════════════════════════════
+📊 TABLA COMPARATIVA DETALLADA
+═════════════════════════════════════════════════════════════
+
+┌──────────────────────┬──────────────────┬──────────────────┐
+│ Característica       │ ANTES (v1.0)     │ DESPUÉS (v2.0)   │
+├──────────────────────┼──────────────────┼──────────────────┤
+│ Respuesta Obligatoria│ Sí (required)    │ No (opcional)    │
+│ Botón Anterior       │ No               │ Sí               │
+│ Botón Siguiente      │ No               │ Sí (vacío)       │
+│ Botón Enviar         │ Sí (único)       │ Sí (con validar) │
+│ Colores Botones      │ 1 (azul)         │ 3 (azul, gris,   │
+│                      │                  │ amarillo)        │
+│ Fondo               │ Gris sólido      │ Gradiente morado │
+│ Omitir Preguntas    │ No               │ Sí               │
+│ Retroceder          │ No               │ Sí               │
+│ web.xml Completo    │ Mínimo           │ Completo         │
+│ Seguridad Sesiones  │ Básica           │ Mejorada         │
+│ Líneas de Código    │ ~189             │ ~230             │
+│ Estadísticas        │ Limitadas        │ Mejoradas        │
+└──────────────────────┴──────────────────┴──────────────────┘
+
+
+═════════════════════════════════════════════════════════════
+🎯 IMPACTO DE LOS CAMBIOS
+═════════════════════════════════════════════════════════════
+
+PARA EL USUARIO:
+  ✓ Mejor experiencia
+  ✓ Mayor flexibilidad
+  ✓ Interfaz más atractiva
+  ✓ Control total de navegación
+
+PARA EL PROFESOR:
+  ✓ Código más limpio
+  ✓ web.xml mejor estructurado
+  ✓ Siguiendo mejores prácticas
+  ✓ Seguridad mejorada
+
+PARA EL ESTUDIANTE:
+  ✓ Puede cambiar de opinión
+  ✓ No fuerza responder
+  ✓ Puede omitir preguntas
+  ✓ Puede revisar respuestas
+
+
+═════════════════════════════════════════════════════════════
+✅ CONCLUSIÓN
+═════════════════════════════════════════════════════════════
+
+El proyecto ha sido MEJORADO de forma significativa:
+
+• Más funcionalidades        ✓
+• Mejor interfaz visual      ✓
+• Código más limpio          ✓
+• web.xml más completo       ✓
+• Experiencia mejorada       ✓
+• Seguridad aumentada        ✓
+
+CAMBIOS COMPLETADOS:
+✓ web.xml corregido y mejorado
+✓ QuestionServlet actualizado
+✓ Eliminado código innecesario
+✓ Agregada navegación bidireccional
+✓ Permitidas respuestas vacías
+✓ Interfaz renovada
+
+COMPILACIÓN: ✅ BUILD SUCCESS
+
+═════════════════════════════════════════════════════════════
+

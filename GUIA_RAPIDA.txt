@@ -1,0 +1,209 @@
+GUÍA RÁPIDA - Camino de Preguntas y Respuestas
+═════════════════════════════════════════════════════════
+
+🎯 OBJETIVO:
+Proyecto Java Maven con Servlets siguiendo la enseñanza del profesor.
+
+📋 ANTES DE EMPEZAR:
+- Tener Maven instalado
+- Tener Java 8 o superior
+- Tener puerto 8080 disponible
+
+╔════════════════════════════════════════════════════════╗
+║                  PASOS PARA EJECUTAR                  ║
+╚════════════════════════════════════════════════════════╝
+
+PASO 1: Abre una terminal/CMD en la carpeta del proyecto
+────────────────────────────────────────────────────────
+cd C:\Users\jaime24\Downloads\entrega_proyectos\project-frontend-main\mod3_camino_respuestas
+
+
+PASO 2: Compila el proyecto
+────────────────────────────
+mvn clean compile
+
+Resultado esperado:
+  [INFO] Building mod3_camino_respuestas 1.0-SNAPSHOT
+  [INFO] BUILD SUCCESS
+
+
+PASO 3: Ejecuta el servidor Tomcat
+───────────────────────────────────
+mvn tomcat7:run
+
+Resultado esperado:
+  [INFO] Running war on http://localhost:8080/test
+  [INFO] Using existing Tomcat server configuration at ...
+  INFO: Starting ProtocolHandler ["http-bio-8080"]
+  [INFO] Context successfully started.
+
+
+PASO 4: Abre tu navegador
+─────────────────────────
+Ingresa la URL:
+  http://localhost:8080/test/
+
+Verás la página de inicio con el botón "Comenzar Quiz"
+
+
+PASO 5: ¡A jugar!
+────────────────
+1. Haz click en "Comenzar Quiz"
+2. Lee la pregunta y selecciona una respuesta
+3. Haz click en "Enviar Respuesta"
+4. Verás si acertaste o no
+5. Repite hasta completar las 3 preguntas
+6. Al final, verás tu puntuación
+
+
+╔════════════════════════════════════════════════════════╗
+║            QUÉ HACE CADA COMPONENTE                   ║
+╚════════════════════════════════════════════════════════╝
+
+📄 index.jsp
+  → Página de inicio
+  → Punto de entrada
+  → Botón para comenzar
+
+🔧 QuestionServlet.java
+  → Controla el flujo del quiz
+  → Muestra preguntas (GET)
+  → Procesa respuestas (POST)
+  → Mantiene la puntuación
+  → Maneja las sesiones
+
+📦 QuestionDatabase.java
+  → Almacena las 3 preguntas
+  → Proporciona acceso a las preguntas
+
+❓ Question.java
+  → Representa una pregunta
+  → Valida si la respuesta es correcta
+
+🌐 web.xml
+  → Configuración del servidor web
+  → Define qué URL va a qué servlet
+
+⚙️ pom.xml
+  → Configuración de Maven
+  → Define dependencias
+  → Configura Tomcat 7
+
+
+╔════════════════════════════════════════════════════════╗
+║          LAS 3 PREGUNTAS DEL QUIZ                     ║
+╚════════════════════════════════════════════════════════╝
+
+Pregunta 1: ¿Cuál es la capital de Colombia?
+  a) Medellín
+  b) Bogotá ✓ (Correcta)
+  c) Cali
+  d) Barranquilla
+
+Pregunta 2: ¿Cuál es el planeta más grande del sistema solar?
+  a) Tierra
+  b) Saturno
+  c) Júpiter ✓ (Correcta)
+  d) Neptuno
+
+Pregunta 3: ¿En qué año terminó la Segunda Guerra Mundial?
+  a) 1943
+  b) 1944
+  c) 1945 ✓ (Correcta)
+  d) 1946
+
+
+╔════════════════════════════════════════════════════════╗
+║              SOLUCIONAR PROBLEMAS                     ║
+╚════════════════════════════════════════════════════════╝
+
+❌ "Port 8080 is already in use"
+→ El puerto está ocupado
+→ Usa otro puerto en pom.xml (busca <port>8080</port>)
+→ O cierra otros programas que usen puerto 8080
+
+❌ "BUILD FAILED"
+→ Asegúrate de tener Java 8 instalado
+→ Ejecuta: java -version
+→ Debe mostrar: java version "1.8.0_xxx"
+
+❌ "Pareciera que se congela en 'mvn tomcat7:run'"
+→ Es normal, es el servidor corriendo
+→ Abre el navegador en http://localhost:8080/test/
+
+❌ "No puedo detener el servidor"
+→ Presiona Ctrl+C en la terminal
+→ O cierra la terminal completamente
+
+
+╔════════════════════════════════════════════════════════╗
+║         CÓMO DETENER EL SERVIDOR                      ║
+╚════════════════════════════════════════════════════════╝
+
+Opción 1: En la terminal donde corre Tomcat
+→ Presiona Ctrl+C
+
+Opción 2: Si no responde
+→ Abre una nueva terminal
+→ Ejecuta: taskkill /IM java.exe /F
+
+
+╔════════════════════════════════════════════════════════╗
+║          MODIFICAR PREGUNTAS (Avanzado)               ║
+╚════════════════════════════════════════════════════════╝
+
+Si quieres cambiar las preguntas:
+
+1. Abre: src/main/java/org/example/storage/QuestionDatabase.java
+2. Busca el constructor QuestionDatabase()
+3. Modifica los valores en las líneas de:
+   - questions[0] = new Question(...)
+   - questions[1] = new Question(...)
+   - questions[2] = new Question(...)
+4. Guarda
+5. Ejecuta: mvn clean compile
+6. Reinicia: mvn tomcat7:run
+
+
+╔════════════════════════════════════════════════════════╗
+║       ¿QUÉ APRENDIMOS DEL PROFESOR?                  ║
+╚════════════════════════════════════════════════════════╝
+
+✓ Crear proyectos Maven con arquetipo webapp
+✓ Configurar plugin Tomcat 7
+✓ Crear Servlets que heredan de HttpServlet
+✓ Registrar Servlets en web.xml
+✓ Implementar métodos doGet() y doPost()
+✓ Generar respuestas HTML desde Java
+✓ Usar sesiones HTTP
+✓ Mantener estado entre solicitudes
+✓ Estructura MVC básica (Modelo - Vista - Controlador)
+
+
+╔════════════════════════════════════════════════════════╗
+║         ARCHIVOS IMPORTANTES DEL PROYECTO             ║
+╚════════════════════════════════════════════════════════╝
+
+Para COPIAR la solución al profesor:
+  ✓ Carpeta: src/
+  ✓ Archivo: pom.xml
+  ✓ Archivo: README.md
+  ✓ Archivo: RESUMEN.md
+
+NO copies:
+  ✗ Carpeta: target/
+  ✗ Carpeta: .idea/
+  ✗ Archivos grandes
+
+
+═════════════════════════════════════════════════════════
+
+¿PREGUNTAS?
+→ Ver: README.md (documentación completa)
+→ Ver: RESUMEN.md (resumen técnico)
+→ Ver: ESTRUCTURA.md (estructura detallada)
+
+═════════════════════════════════════════════════════════
+
+¡ÉXITO CON TU ENTREGA AL PROFESOR! 🎉
+

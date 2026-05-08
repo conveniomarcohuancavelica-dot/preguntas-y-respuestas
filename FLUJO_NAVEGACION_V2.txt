@@ -1,0 +1,309 @@
+╔════════════════════════════════════════════════════════════╗
+║              📊 FLUJO DE NAVEGACIÓN V2.0                  ║
+║           Visual del nuevo sistema de preguntas            ║
+╚════════════════════════════════════════════════════════════╝
+
+═════════════════════════════════════════════════════════════════════
+
+ENTRADA AL QUIZ
+───────────────────────────────────────────────────────────────────
+
+        http://localhost:8080/test/
+                    ↓
+            ┌───────────────┐
+            │  index.jsp    │
+            │  Bienvenida   │
+            │  [Comenzar]   │
+            └───────┬───────┘
+                    ↓
+        http://localhost:8080/test/quiz (GET)
+                    ↓
+
+
+PREGUNTA 1
+───────────────────────────────────────────────────────────────────
+
+    ┌─────────────────────────────────────────┐
+    │    Pregunta 1 de 3                      │
+    │                                         │
+    │    ¿Cuál es la capital de Colombia?     │
+    │                                         │
+    │    ○ Medellín                           │
+    │    ○ Bogotá      ← Respuesta correcta  │
+    │    ○ Cali                               │
+    │    ○ Barranquilla                       │
+    │                                         │
+    │    [         ] [Siguiente] [Enviar]    │
+    │       ↑                                  │
+    │   NO APARECE (es primera pregunta)      │
+    └─────────────────────────────────────────┘
+
+        OPCIÓN A: Haz click [Siguiente]
+                    ↓
+            (POST vacío - Omitida)
+                    ↓
+
+        OPCIÓN B: Haz click [Enviar] sin responder
+                    ↓
+            (Mensaje: "Respuesta Vacía")
+                    ↓
+
+        OPCIÓN C: Selecciona "Bogotá" + [Enviar]
+                    ↓
+            (Mensaje: "✓ ¡Respuesta Correcta!" en VERDE)
+                    ↓
+
+                    ├─ Puntuación: +1
+                    ├─ Pregunta siguiente: 2
+                    └─ Botón: [Siguiente Pregunta]
+
+
+PREGUNTA 2
+───────────────────────────────────────────────────────────────────
+
+    ┌─────────────────────────────────────────┐
+    │    Pregunta 2 de 3                      │
+    │                                         │
+    │    ¿Cuál es el planeta más grande...?   │
+    │                                         │
+    │    ○ Tierra                             │
+    │    ○ Saturno                            │
+    │    ○ Júpiter     ← Respuesta correcta  │
+    │    ○ Neptuno                            │
+    │                                         │
+    │    [< Anterior] [Siguiente] [Enviar]   │
+    │         ↑                                │
+    │    APARECE (no es primera)              │
+    └─────────────────────────────────────────┘
+
+        OPCIÓN A: Haz click [< Anterior]
+                    ↓
+            (Mensaje: "Volviendo a pregunta anterior...")
+                    ↓
+            ┌────────────────────────┐
+            │  De vuelta a Pregunta 1 │
+            │  Puedes cambiar respuesta
+            │  Puntuación NO cambia  │
+            │  Botón: [Continuar]    │
+            └────────────────────────┘
+                    ↓
+                (Vuelves a Pregunta 1)
+                    ↓
+
+        OPCIÓN B: Selecciona "Tierra" (INCORRECTA) + [Enviar]
+                    ↓
+            (Mensaje: "✗ Respuesta Incorrecta" en ROJO)
+            (Dice: "La respuesta correcta es: Júpiter")
+                    ↓
+
+                    ├─ Puntuación: sin cambios
+                    ├─ Pregunta siguiente: 3
+                    └─ Botón: [Siguiente Pregunta]
+
+        OPCIÓN C: Haz click [Siguiente] sin responder
+                    ↓
+            (Mensaje: "⊝ Pregunta Omitida" en AMARILLO)
+                    ↓
+
+                    ├─ Puntuación: sin cambios
+                    ├─ Pregunta siguiente: 3
+                    └─ Botón: [Siguiente Pregunta]
+
+
+PREGUNTA 3
+───────────────────────────────────────────────────────────────────
+
+    ┌──────────────────────────────────────────────┐
+    │    Pregunta 3 de 3                           │
+    │                                              │
+    │    ¿En qué año terminó la II Guerra Mundial? │
+    │                                              │
+    │    ○ 1943                                    │
+    │    ○ 1944                                    │
+    │    ○ 1945  ← Respuesta correcta             │
+    │    ○ 1946                                    │
+    │                                              │
+    │    [< Anterior] [Siguiente] [Enviar]        │
+    └──────────────────────────────────────────────┘
+
+        (Misma dinámica que Pregunta 2)
+
+        Selecciona "1945" + [Enviar]
+                    ↓
+            ✓ ¡Respuesta Correcta!
+                    ↓
+
+                    ├─ Puntuación: +1
+                    ├─ Siguiente pregunta NO existe
+                    └─ Botón: [Siguiente Pregunta]
+
+
+PANTALLA FINAL
+───────────────────────────────────────────────────────────────────
+
+            ┌──────────────────────┐
+            │  ¡Quiz Completado!   │
+            │                      │
+            │ Tu puntuación:       │
+            │     2 de 3           │
+            │                      │
+            │  [Reiniciar]         │
+            └──────────────────────┘
+
+        Haz click [Reiniciar]
+                    ↓
+            (Recarga index.jsp)
+                    ↓
+            (Puedes empezar de nuevo)
+
+
+═════════════════════════════════════════════════════════════════════
+                        ÁRBOL DE DECISIONES
+═════════════════════════════════════════════════════════════════════
+
+En CADA pregunta, tienes 3 opciones:
+
+    ╔══════════════════════════════════════════════╗
+    ║         ¿QUÉ HAGO CON ESTA PREGUNTA?       ║
+    ╚══════════════════════════════════════════════╝
+                    │
+        ┌───────────┼───────────┐
+        ↓           ↓           ↓
+    NO SÉ     CAMBIO DE    YO SÉ
+    RESPUESTA  OPINIÓN     RESPUESTA
+        │           │           │
+        ↓           ↓           ↓
+    [SIGUIENTE] [<ANTERIOR] [ENVIAR]
+        │           │           │
+        ↓           ↓           ↓
+    OMITIDA     Vuelves atrás  VALIDAR
+    (Amarillo)  para cambiar   ├─ Correcta (Verde)
+               tu respuesta    └─ Incorrecta (Rojo)
+
+
+═════════════════════════════════════════════════════════════════════
+                  MATRIZ DE BOTONES POR PREGUNTA
+═════════════════════════════════════════════════════════════════════
+
+┌─────────────┬──────────────┬─────────────┬──────────────┐
+│ Pregunta    │ [< Anterior] │ [Siguiente] │ [Enviar]     │
+├─────────────┼──────────────┼─────────────┼──────────────┤
+│ 1           │  NO          │  Sí         │  Sí          │
+│ 2           │  Sí          │  Sí         │  Sí          │
+│ 3           │  Sí          │  Sí         │  Sí          │
+│ (no existe) │  -           │  -          │  -           │
+└─────────────┴──────────────┴─────────────┴──────────────┘
+
+Explicación:
+- Pregunta 1: No hay "Anterior" porque es la primera
+- Preguntas 2-3: Todos los botones disponibles
+- Final: Solo aparece [Reiniciar]
+
+
+═════════════════════════════════════════════════════════════════════
+                     MANEJO DE RESPUESTAS
+═════════════════════════════════════════════════════════════════════
+
+                    ENVIAR RESPUESTA
+                           │
+            ┌──────────────┴──────────────┐
+            ↓                             ↓
+        ¿SELECCIONASTE?              ¿NO SELECCIONASTE?
+            │                            │
+            ├─ Sí                        └─ Valida como
+            │   │                           "Respuesta Vacía"
+            │   ↓
+            │   ✓ CORRECTA (Verde)    Sigue a siguiente
+            │   ├─ Puntuación: +1
+            │   └─ Siguiente pregunta
+            │
+            │   ✗ INCORRECTA (Rojo)
+            │   ├─ Muestra respuesta correcta
+            │   ├─ Puntuación: sin cambios
+            │   └─ Siguiente pregunta
+
+
+═════════════════════════════════════════════════════════════════════
+                    CÁLCULO DE PUNTUACIÓN
+═════════════════════════════════════════════════════════════════════
+
+INICIO:
+  Puntuación = 0
+
+PREGUNTA 1:
+  ├─ "Siguiente" → Puntuación = 0 (omitida)
+  ├─ "Enviar" sin responder → Puntuación = 0
+  ├─ "Enviar" incorrecto → Puntuación = 0
+  └─ "Enviar" correcta → Puntuación = 1
+
+PREGUNTA 2:
+  ├─ "< Anterior" → Puntuación = 1 (sin cambio)
+  ├─ "Siguiente" → Puntuación = 1 (sin cambio)
+  ├─ "Enviar" correcto → Puntuación = 2
+  └─ "Enviar" incorrecto → Puntuación = 1
+
+PREGUNTA 3:
+  ├─ "< Anterior" → Puntuación = 2 (sin cambio)
+  ├─ "Siguiente" → Puntuación = 2 (sin cambio)
+  ├─ "Enviar" correcto → Puntuación = 3
+  └─ "Enviar" incorrecto → Puntuación = 2
+
+FINAL:
+  Mostrar: "Tu puntuación: X de 3"
+
+
+═════════════════════════════════════════════════════════════════════
+                   COLORES Y SIGNIFICADO
+═════════════════════════════════════════════════════════════════════
+
+BOTONES:
+  [< Anterior]       Gris      #6c757d  → Retroceder
+  [Siguiente]        Amarillo  #ffc107  → Omitir
+  [Enviar]           Azul      #007bff  → Validar
+
+MENSAJES DE RESULTADO:
+  ✓ Correcto         Verde     #28a745  → Bien hecho
+  ✗ Incorrecto       Rojo      #dc3545  → Fallaste
+  ⊝ Omitida          Amarillo  #ffc107  → Saltaste
+
+FONDO:
+  Gradiente morado      Profesional, atractivo
+
+
+═════════════════════════════════════════════════════════════════════
+                  EJEMPLOS DE NAVEGACIÓN
+═════════════════════════════════════════════════════════════════════
+
+EJEMPLO 1: Usuario que responde todo bien
+────────────────────────────────────────
+ P1 ──Enviar Correcto──→ P2 ──Enviar Correcto──→ P3 ──Enviar Correcto──→ FIN
+ Puntuación: 0           Puntuación: 1           Puntuación: 2        Puntuación: 3
+
+
+EJEMPLO 2: Usuario que retrocede para cambiar
+────────────────────────────────────────────
+ P1 ──Enviar (mal)──→ P2 ──Anterior──→ P1 ──Enviar (bien)──→ P2 ──Enviar──→ ...
+ Pun: 0               Pun: 0           Pun: 0            Pun: 1
+
+
+EJEMPLO 3: Usuario que omite preguntas
+─────────────────────────────────────
+ P1 ──Siguiente──→ P2 ──Siguiente──→ P3 ──Enviar──→ FIN
+ Pun: 0           Pun: 0            Pun: 1        Pun: 1
+ (omitida)        (omitida)         (correcta)
+
+
+═════════════════════════════════════════════════════════════════════
+                      ✅ CONCLUSIÓN
+═════════════════════════════════════════════════════════════════════
+
+El nuevo sistema de navegación es:
+
+  ✓ Flexible     (3 opciones en cada pregunta)
+  ✓ Intuitivo    (botones claros y coloreados)
+  ✓ Seguro       (permite cambiar sin perder progreso)
+  ✓ Completo     (adelante, atrás y omitir)
+  ✓ Visual       (colores diferencian acciones)
+
+═════════════════════════════════════════════════════════════════════
+

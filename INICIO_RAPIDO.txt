@@ -1,0 +1,35 @@
+╔════════════════════════════════════════════════════════════════╗
+║                   INICIO RÁPIDO - 2 MINUTOS                   ║
+╚════════════════════════════════════════════════════════════════╝
+
+PASO 1: Abre PowerShell
+
+PASO 2: Ejecuta esto:
+  cd "C:\Users\jaime24\Downloads\entrega_proyectos\project-frontend-main\mod3_camino_respuestas"
+  mvn tomcat7:run
+
+PASO 3: Abre navegador:
+  http://localhost:8080/test/
+
+PASO 4: Haz click en "Comenzar"
+
+¡Listo! Empieza a responder preguntas sobre Perú.
+
+═══════════════════════════════════════════════════════════════════
+
+INFORMACIÓN DEL CUESTIONARIO:
+
+  • 20 preguntas total
+  • Página 1: Preguntas 1-10
+  • Página 2: Preguntas 11-20
+  • Botones: Atrás | Siguiente | Enviar
+  • Calificación automática al final
+
+═══════════════════════════════════════════════════════════════════
+
+PARA DETENER EL SERVIDOR:
+
+Presiona: Ctrl + C en la terminal
+
+═══════════════════════════════════════════════════════════════════
+

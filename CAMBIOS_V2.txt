@@ -1,0 +1,238 @@
+╔════════════════════════════════════════════════════════════╗
+║         📝 CAMBIOS REALIZADOS - ACTUALIZACIÓN V2.0         ║
+║     Correcciones y Nuevas Funcionalidades Implementadas    ║
+╚════════════════════════════════════════════════════════════╝
+
+═════════════════════════════════════════════════════════════
+📋 RESUMEN DE CAMBIOS
+═════════════════════════════════════════════════════════════
+
+ARCHIVO: web.xml
+───────────────────────────────────────────────────────────
+✅ CAMBIOS REALIZADOS:
+
+1. Mejorado estructura XML
+   - Mejor formateo e indentación
+   - Agregado atributo xsi:schemaLocation en una sola línea
+
+2. Agreguada información descriptiva
+   - <display-name>Camino de Preguntas y Respuestas</display-name>
+   - <description>Quiz con navegación adelante y atrás</description>
+
+3. Cambio de nombre del servlet
+   - Antes: <servlet-name>quiz</servlet-name>
+   - Ahora: <servlet-name>question-servlet</servlet-name>
+   - Más descriptivo y claro
+
+4. Agregada configuración de carga automática
+   - <load-on-startup>1</load-on-startup>
+   - El servlet se carga cuando la aplicación inicia
+
+5. Agregada configuración de sesión
+   - <session-config>
+   - <tracking-mode>COOKIE</tracking-mode>
+   - <cookie-config><http-only>true</http-only></cookie-config>
+   - Seguridad mejorada para las sesiones
+
+6. Agregada página de inicio por defecto
+   - <welcome-file-list>
+   - <welcome-file>index.jsp</welcome-file>
+   - Cuando accedas a /test/ va directo a index.jsp
+
+
+═════════════════════════════════════════════════════════════
+️ ARCHIVO: QuestionServlet.java
+═════════════════════════════════════════════════════════════
+
+ELIMINADO:
+──────────────────────────────────────────────────────────
+❌ Variable local 'currentQuestion' en doPost() que no se usaba
+❌ Validación requerida (required) en input[type='radio']
+❌ Estilos simples y básicos
+
+AGREGADO:
+──────────────────────────────────────────────────────────
+✅ TRES NUEVOS BOTONES EN EL FORMULARIO:
+
+   1. "< Anterior"
+      - Disponible solo si no estás en la pregunta 0
+      - Te devuelve a la pregunta anterior
+      - No modifica la puntuación
+
+   2. "Siguiente (vacío)"
+      - Permite pasar a la siguiente pregunta
+      - Sin validar ni marcar respuesta
+      - La pregunta queda "omitida"
+
+   3. "Enviar Respuesta"
+      - Valida si seleccionaste una opción
+      - Califica la respuesta
+      - Muestra si fue correcta o incorrecta
+
+✅ NUEVA LÓGICA EN doPost():
+
+   1. Lectura de la acción (parámetro 'action')
+   2. Manejo de tres casos:
+      a) Botón "Anterior" → Retrocede una pregunta
+      b) Botón "Siguiente" → Omite y avanza sin respuesta
+      c) Botón "Enviar" → Valida y califica la respuesta
+
+✅ MEJORAS DE INTERFAZ:
+
+   1. Diseño mejorado con gradiente
+   2. Botones con colores diferentes:
+      - Azul (#007bff): Enviar Respuesta
+      - Gris (#6c757d): Anterior
+      - Amarillo (#ffc107): Siguiente (vacío)
+
+   3. Mejor espaciado y legibilidad
+   4. Mensajes más claros y descriptivos
+   5. Página de resultados mejorada
+
+✅ NUEVA FUNCIONALIDAD:
+
+   1. Las respuestas NO SON OBLIGATORIAS
+      - Puedes pasar sin contestar
+      - Indica "Pregunta Omitida" en amarillo
+
+   2. Puedes retroceder
+      - Volver a preguntas anteriores
+      - Cambiar tus respuestas si quieres
+
+   3. Mejor navegación
+      - Botones claros para cada acción
+      - Indicadores visuales
+
+
+═════════════════════════════════════════════════════════════
+🔧 DETALLES TÉCNICOS
+═════════════════════════════════════════════════════════════
+
+MÉTODO doGet():
+──────────────────────────────────────────────────────────
+
+Cambios:
+• HTML y CSS mejorados con gradiente y colores
+• Botón "Anterior" solo aparece si no es la primera pregunta
+• Texto aclaratorio: "Puedes dejar la pregunta en blanco"
+• Tres botones para diferentes acciones
+• Página final con opción "Reiniciar Quiz"
+
+
+MÉTODO doPost():
+──────────────────────────────────────────────────────────
+
+Nueva lógica:
+
+if (action.equals("Anterior") && questionId > 0) {
+    // Retrocede una pregunta
+    // No modifica puntuación
+}
+else if (action.equals("Siguiente (vacío)")) {
+    // Avanza sin responder
+    // Marca como "omitida"
+}
+else if (action.equals("Enviar Respuesta")) {
+    // Valida respuesta (si existe)
+    // Actualiza puntuación
+    // Muestra resultado
+}
+
+
+═════════════════════════════════════════════════════════════
+📊 FLUJO DE NAVEGACIÓN NUEVO
+═════════════════════════════════════════════════════════════
+
+PANTALLA DE PREGUNTA:
+┌─────────────────────────────────────────────────┐
+│  Pregunta 1 de 3                                │
+│  ¿Cuál es la capital de Colombia?               │
+│                                                 │
+│  ○ Medellín                                     │
+│  ○ Bogotá                                       │
+│  ○ Cali                                         │
+│  ○ Barranquilla                                 │
+│                                                 │
+│  [< Anterior] [Siguiente] [Enviar Respuesta]    │
+│                         (solo si no es primera) │
+└─────────────────────────────────────────────────┘
+
+ACCIONES:
+┌────────────────────────────────────────────────────┐
+│                                                   │
+│  BOTÓN "< Anterior":                              │
+│  ├─ Pregunta 1 → NO APARECE                       │
+│  ├─ Pregunta 2 → Va a pregunta 1                  │
+│  └─ Pregunta 3 → Va a pregunta 2                  │
+│                                                   │
+│  BOTÓN "Siguiente (vacío)":                       │
+│  ├─ Omite la pregunta actual                      │
+│  ├─ Va a la siguiente pregunta                    │
+│  └─ NO afecta la puntuación                       │
+│                                                   │
+│  BOTÓN "Enviar Respuesta":                        │
+│  ├─ Requiere seleccionar una opción               │
+│  ├─ Califica la respuesta                         │
+│  └─ Actualiza la puntuación                       │
+│                                                   │
+└────────────────────────────────────────────────────┘
+
+
+═════════════════════════════════════════════════════════════
+✅ ESTADO: COMPILACIÓN EXITOSA
+═════════════════════════════════════════════════════════════
+
+✓ Maven compile: BUILD SUCCESS
+✓ 3 archivos compilados sin errores
+✓ 0 warnings críticos
+✓ Tiempo: 0.380 segundos
+
+═════════════════════════════════════════════════════════════
+🚀 PARA PROBAR LOS CAMBIOS
+═════════════════════════════════════════════════════════════
+
+1. Compila el proyecto:
+   mvn compile
+
+2. Ejecuta Tomcat:
+   mvn tomcat7:run
+
+3. Abre en navegador:
+   http://localhost:8080/test/quiz
+
+4. Prueba la nueva funcionalidad:
+
+   ✓ Intenta ir "Anterior" (no aparecerá en pregunta 1)
+   ✓ Intenta "Siguiente (vacío)" sin responder
+   ✓ Intenta "Enviar Respuesta" seleccionando una opción
+   ✓ Vuelve atrás cambiar de respuesta
+   ✓ Termina el quiz y reinicia
+
+═════════════════════════════════════════════════════════════
+📝 NOTAS IMPORTANTES
+═════════════════════════════════════════════════════════════
+
+1. Las respuestas YA NO SON OBLIGATORIAS
+   - Antes: required="required"
+   - Ahora: sin validación requerida
+   - Puedes dejar en blanco y continuar
+
+2. La variable 'currentQuestion' en doPost se ELIMINÓ
+   - Ya no es necesaria
+   - Recuperamos 'questionId' del parámetro POST
+   - Código más limpio
+
+3. Los estilos CSS MEJORARON
+   - Colores más atractivos
+   - Mejor espaciado
+   - Interfaz más profesional
+
+4. La navegación AHORA ES COMPLETA
+   - Puedes ir adelante y atrás
+   - Flexible (omitir preguntas)
+   - Intuitiva y clara
+
+═════════════════════════════════════════════════════════════
+✨ PROYECTO ACTUALIZADO Y LISTO PARA USAR ✨
+═════════════════════════════════════════════════════════════
+
